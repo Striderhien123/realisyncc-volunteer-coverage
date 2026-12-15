@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f5f3ed">
+    <title>Volunteer Coverage | RealiSynCC</title>
+    <link rel="stylesheet" href="./board.css">
+    <script type="module" src="./board.mjs"></script>
+  </head>
+  <body>
+    <header class="masthead">
+      <div class="wrap masthead-inner">
+        <span class="wordmark"><span class="mark" aria-hidden="true">R</span> RealiSynCC</span>
+        <span class="local-note">Saved in this browser</span>
+      </div>
+    </header>
+    <main class="wrap">
+      <section class="intro" aria-labelledby="title">
+        <div>
+          <h1 id="title">Volunteer coverage</h1>
+          <p>Assign event tasks and see where you still need volunteers.</p>
+        </div>
+        <div class="toolbar">
+          <button id="sample" type="button">Add sample tasks</button>
+          <button id="import" type="button">Import CSV</button>
+          <input id="csv-file" type="file" accept=".csv,text/csv" hidden>
+          <button id="export" type="button" disabled>Export CSV</button>
+        </div>
+        <dl class="totals" aria-label="Coverage totals">
+          <div><dt>Needs a volunteer</dt><dd id="unassigned">0</dd></div>
+          <div><dt>Assigned</dt><dd id="assigned">0</dd></div>
+          <div><dt>Completed</dt><dd id="completed">0</dd></div>
+        </dl>
+      </section>
+
+      <div class="notice-area">
+        <p id="notice" class="notice" role="status" aria-live="polite"></p>
+        <button id="undo" type="button" hidden>Undo removal</button>
+      </div>
+      <div class="workspace">
+        <section class="panel editor" aria-labelledby="editor-title">
+          <h2 id="editor-title">Add a task</h2>
+          <form id="task-form">
+            <label for="task">Task</label>
+            <input id="task" name="task" placeholder="Set up the check-in desk" required>
+            <label for="volunteer">Volunteer <span class="optional">Optional</span></label>
+            <input id="volunteer" name="volunteer" placeholder="Name or team">
+            <label for="status">Status</label>
+            <select id="status" name="status"></select>
+            <div class="toolbar form-actions">
+              <button class="primary" id="save" type="submit">Add task</button>
+              <button id="cancel" type="button" hidden>Cancel</button>
+            </div>
+          </form>
+        </section>
+
+        <section class="panel board" aria-labelledby="board-title">
+          <div class="board-heading">
+            <h2 id="board-title">Task board</h2>
+            <label class="filter" for="filter">Show
+              <select id="filter">
+                <option value="all">All tasks</option>
+                <option value="unassigned">Needs a volunteer</option>
+                <option value="assigned">Assigned</option>
+                <option value="completed">Completed</option>
+              </select>
+            </label>
+          </div>
+          <p id="empty" class="empty">Add a task, import a CSV, or try the sample tasks.</p>
+          <ul id="tasks" class="tasks" aria-label="Event tasks"></ul>
+        </section>
+      </div>
+    </main>
+    <template id="task-row">
+      <li class="task-row">
+        <div class="task-detail">
+          <h3></h3>
+          <p></p>
+        </div>
+        <span class="task-state"></span>
+        <div class="row-actions">
+          <button class="edit" type="button">Edit</button>
+          <button class="remove" type="button">Remove</button>
+        </div>
+      </li>
+    </template>
+  </body>
+</html>
